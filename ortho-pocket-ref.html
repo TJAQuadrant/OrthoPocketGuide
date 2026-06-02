@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ortho Ref">
+<title>Ortho Pocket Reference</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#0a0a0a;
+  --bg2:#141414;
+  --bg3:#1e1e1e;
+  --bg4:#2a2a2a;
+  --acc:#e8734a;
+  --acc2:#b55a34;
+  --text:#f0ede8;
+  --text2:#a09a92;
+  --text3:#5a5650;
+  --border:#252525;
+  --green:#4a9e6a;
+  --red:#d05050;
+  --yellow:#c49a30;
+  --blue:#4a7ab5;
+  --rad:10px;
+  --rad2:6px;
+  font-size:12px;
+}
+html,body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
+  line-height:1.45;
+  min-height:100vh;
+  overscroll-behavior:none;
+}
+body{padding:6px;}
+
+/* HEADER */
+#hdr{
+  background:var(--bg2);
+  border:0.5px solid var(--border);
+  border-radius:var(--rad);
+  padding:9px 12px;
+  margin-bottom:7px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+#hdr-title{font-size:13px;font-weight:700;letter-spacing:0.02em;color:var(--text);}
+#hdr-sub{font-size:9px;color:var(--text3);margin-top:1px;}
+
+/* BREADCRUMB */
+#bc{
+  display:none;
+  background:var(--bg2);
+  border:0.5px solid var(--border);
+  border-radius:var(--rad2);
+  padding:7px 11px;
+  margin-bottom:7px;
+  cursor:pointer;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  color:var(--text2);
+}
+#bc.show{display:flex;}
+#bc-arrow{color:var(--acc);font-size:14px;line-height:1;}
+
+/* MENU GRID */
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.mc{
+  background:var(--bg2);
+  border:0.5px solid var(--border);
+  border-radius:var(--rad);
+  padding:10px 9px 8px;
+  cursor:pointer;
+  position:relative;
+  min-height:60px;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.mc:active{background:var(--bg3);}
+.mc-icon{font-size:15px;margin-bottom:3px;display:block;line-height:1;}
+.mc-title{font-size:11px;font-weight:600;color:var(--text);line-height:1.25;}
+.mc-sub{font-size:9px;color:var(--text3);margin-top:2px;line-height:1.3;}
+.mc-tag{
+  position:absolute;top:5px;right:5px;
+  font-size:7px;font-weight:700;
+  padding:2px 4px;border-radius:3px;
+  letter-spacing:0.03em;
+}
+.t-red{background:#3a1818;color:var(--red);}
+
+/* CONTENT VIEW */
+#cv{display:none;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--rad);}
+#cv.show{display:block;}
+#ci{padding:11px 12px 16px;}
+
+.stitle{
+  font-size:13px;font-weight:700;
+  color:var(--acc);
+  margin-bottom:9px;
+  padding-bottom:6px;
+  border-bottom:0.5px solid var(--border);
+}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap;}
+.tab{
+  background:var(--bg3);
+  border:0.5px solid var(--border);
+  border-radius:20px;
+  padding:4px 9px;
+  font-size:10px;
+  color:var(--text2);
+  cursor:pointer;
+  white-space:nowrap;
+  -webkit-user-select:none;
+}
+.tab.active{background:var(--acc2);border-color:var(--acc2);color:var(--text);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+.sub{margin-bottom:11px;}
+.sub-title{
+  font-size:9px;font-weight:700;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:0.09em;
+  margin-bottom:5px;
+}
+
+.row{display:flex;gap:5px;margin-bottom:3px;align-items:baseline;}
+.dot{color:var(--acc);font-size:11px;flex-shrink:0;line-height:1.5;min-width:10px;}
+.n-dot{color:var(--text3);font-size:11px;flex-shrink:0;line-height:1.5;min-width:14px;font-weight:600;}
+.txt{font-size:11px;color:var(--text);line-height:1.4;}
+.txt b{color:var(--acc);font-weight:600;}
+.txt .r{color:var(--red);font-weight:600;}
+.txt .g{color:var(--green);}
+.txt .y{color:var(--yellow);}
+.txt .bl{color:var(--blue);}
+
+.divider{height:0.5px;background:var(--border);margin:8px 0;}
+
+.box-warn{background:#291414;border:0.5px solid var(--red);border-radius:var(--rad2);padding:7px 9px;margin-top:8px;font-size:10px;color:#e07070;line-height:1.4;}
+.box-warn b{font-weight:700;color:#e87878;}
+.box-alert{background:#291e10;border:0.5px solid var(--acc2);border-radius:var(--rad2);padding:7px 9px;margin-top:8px;font-size:10px;color:var(--acc);line-height:1.4;}
+.box-alert b{font-weight:700;}
+.box-info{background:#10182a;border:0.5px solid var(--blue);border-radius:var(--rad2);padding:7px 9px;margin-top:8px;font-size:10px;color:#7aabdd;line-height:1.4;}
+
+tbl{display:table;width:100%;border-collapse:collapse;margin-top:3px;}
+.trow{display:table-row;}
+.trow:not(:last-child) .tc{border-bottom:0.5px solid var(--border);}
+.tc{display:table-cell;padding:4px 0;font-size:10px;vertical-align:top;}
+.tc:first-child{color:var(--text2);width:56%;padding-right:6px;}
+.tc:last-child{color:var(--text);font-weight:600;text-align:right;}
+
+.pill{display:inline-block;padding:1px 5px;border-radius:3px;font-size:8px;font-weight:700;margin-right:2px;}
+.pr{background:#3a1818;color:var(--red);}
+.pg{background:#182a1e;color:var(--green);}
+.py{background:#2a2010;color:var(--yellow);}
+.pb{background:#182030;color:var(--blue);}
+.pn{background:var(--bg3);color:var(--text2);}
+</style>
+</head>
+<body>
+
+<div id="hdr">
+  <div>
+    <div id="hdr-title">ORTHO POCKET REF</div>
+    <div id="hdr-sub">Sub-I Quick Reference · UCLA / Rotation</div>
+  </div>
+  <span style="font-size:16px;opacity:0.5;">⌚</span>
+</div>
+
+<div id="bc" onclick="showMenu()">
+  <span id="bc-arrow">←</span>
+  <span id="bc-txt">Menu</span>
+</div>
+
+<div id="menu">
+  <div class="mc" onclick="show('consult')"><span class="mc-icon">📞</span><div class="mc-title">Consult Call</div><div class="mc-sub">6 things, orders</div></div>
+  <div class="mc" onclick="show('splintue')"><span class="mc-icon">🦴</span><div class="mc-title">Splint — UE</div><div class="mc-sub">Matrix + technique</div></div>
+  <div class="mc" onclick="show('splintle')"><span class="mc-icon">🦵</span><div class="mc-title">Splint/Cast — LE</div><div class="mc-sub">LE + cast care</div></div>
+  <div class="mc" onclick="show('aspiration')"><span class="mc-icon">💉</span><div class="mc-title">Joint Aspiration</div><div class="mc-sub">4 joints, approach</div></div>
+  <div class="mc" onclick="show('csi')"><span class="mc-icon">🩺</span><div class="mc-title">CSI / Injections</div><div class="mc-sub">Knee, shoulder, hip, hand</div></div>
+  <div class="mc" onclick="show('hematoma')"><span class="mc-icon">🔧</span><div class="mc-title">Hematoma Block</div><div class="mc-sub">Distal radius</div></div>
+  <div class="mc" onclick="show('fluid')"><span class="mc-icon">🔬</span><div class="mc-title">Synovial Fluid</div><div class="mc-sub">WBC thresholds</div><span class="mc-tag t-red">SEPTIC</span></div>
+  <div class="mc" onclick="show('emergencies')"><span class="mc-icon">🚨</span><div class="mc-title">Emergencies</div><div class="mc-sub">CS, open fx, cauda</div><span class="mc-tag t-red">STAT</span></div>
+  <div class="mc" onclick="show('wound')"><span class="mc-icon">🩹</span><div class="mc-title">Wound / I&amp;D</div><div class="mc-sub">Dressings, digit</div></div>
+  <div class="mc" onclick="show('peds')"><span class="mc-icon">👶</span><div class="mc-title">Pediatric Ortho</div><div class="mc-sub">SH, NAT, CRITOE</div></div>
+  <div class="mc" onclick="show('compartments')"><span class="mc-icon">✂️</span><div class="mc-title">Compartments</div><div class="mc-sub">Leg, forearm, foot</div><span class="mc-tag t-red">CS</span></div>
+  <div class="mc" onclick="show('periop')"><span class="mc-icon">🏥</span><div class="mc-title">Peri-op</div><div class="mc-sub">Pre-op, orders, anticoag</div></div>
+  <div class="mc" onclick="show('trauma')"><span class="mc-icon">🚑</span><div class="mc-title">Trauma Bay</div><div class="mc-sub">Polytrauma, pelvic binder</div></div>
+  <div class="mc" onclick="show('pearls')"><span class="mc-icon">📚</span><div class="mc-title">Pimp Pearls</div><div class="mc-sub">Eponyms + numbers</div></div>
+</div>
+
+<div id="cv"></div>
+
+<script>
+const S={
+consult:{title:"Consult Call",tabs:null,html:`
+<div class="sub"><div class="sub-title">Before You Go Bedside</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Patient label, location, calling team, reason</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Vitals trend, last meal, anticoagulation</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Mechanism + time of injury, comorbidities</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Pull imaging — confirm quality + views</span></div>
+</div>
+<div class="sub"><div class="sub-title">6 Things Before Hanging Up</div>
+<div class="row"><span class="n-dot">1</span><span class="txt"><b>Open or closed?</b> Skin breach over fx</span></div>
+<div class="row"><span class="n-dot">2</span><span class="txt"><b>NV intact?</b> Pulses, motor, sensation</span></div>
+<div class="row"><span class="n-dot">3</span><span class="txt"><b>Deformity</b> / clinical exam findings</span></div>
+<div class="row"><span class="n-dot">4</span><span class="txt"><b>Imaging:</b> describe the fracture pattern</span></div>
+<div class="row"><span class="n-dot">5</span><span class="txt"><b>Last meal / anticoag?</b> NPO + reversal plan</span></div>
+<div class="row"><span class="n-dot">6</span><span class="txt"><b>Associated injuries:</b> head, abd, ipsi limb</span></div>
+</div>
+<div class="sub"><div class="sub-title">Standing Orders</div>
+<div class="row"><span class="dot">▸</span><span class="txt">NPO if reduction or OR likely</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Pain control + ice + elevate</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Splint type + post-splint XR + NV recheck</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><span class="r">Open fx:</span> tetanus + IV abx</span></div>
+</div>
+<div class="box-alert"><b>Always</b> re-document NV exam after any reduction or splint application.</div>`
+},
+
+splintue:{title:"Splint — UE",tabs:["Supplies","Matrix","Technique"],html:[
+`<div class="sub"><div class="sub-title">Universal Supplies (Every Splint)</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Stockinette (2", 3", 4" — sized to limb)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Webril / cast padding (4 rolls typical UE)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Plaster or fiberglass (2–3" UE; 3–4" LE)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Bucket cool water <span class="r">(&lt;24°C — burn risk)</span></span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Ace wrap (2–3 rolls), tape, trauma shears</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Underpad / chux for the bed</span></div>
+</div>`,
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Sugar tong</b> — distal radius; elbow 90°, neutral forearm</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Volar wrist</b> — stable distal radius, sprains; wrist neutral</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Thumb spica</b> — scaphoid, 1st MC base; wrist 20° ext, thumb "glass"</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Ulnar gutter</b> — 4th/5th MC, phalanx; MCP 70°, IP straight</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Radial gutter</b> — 2nd/3rd MC; MCP 70°, thumb hole cut out</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Long arm post</b> — distal humerus, olecranon; elbow 90°</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Coaptation</b> — humeral shaft; axilla → over shoulder</span></div>
+</div>`,
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt">8–10 layers plaster; cool water (&lt;24°C)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Extra webril on bony prominences</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">3-point molding while plaster sets</span></div>
+</div>
+<div class="box-warn"><b>NEVER</b> circumferential plaster acutely.</div>`
+]},
+
+splintle:{title:"Splint/Cast — LE",tabs:["LE Matrix","Cast App","Bivalve"],html:[
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Long leg post + stirrup</b> — tibial shaft, complex ankle; knee 5–10° flex, ankle neutral</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Short leg post + stirrup (Jones)</b> — ankle fx, foot fx; ankle neutral 90°</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Bulky Jones</b> — calcaneus, swelling; extra cotton bulk, plaster shell</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Knee immobilizer</b> — patellar fx, soft tissue; full extension</span></div>
+</div>`,
+`<div class="sub"><div class="sub-title">Cast Supplies</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Stockinette (sized) + 2–3 rolls webril</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Fiberglass (3–4" LE; 2–3" UE), 2–3 rolls</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Cool water bucket, gloves (resin stains)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Cast saw + spreader + bandage scissors</span></div>
+</div>
+<div class="box-alert">Wait <b>5–7 days</b> for swelling before circumferential cast.</div>`,
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt">Cast saw: oscillating, <span class="r">NOT rotating</span> — "in-and-out" motion</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Bivalve = split BOTH sides through plaster + webril</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Indications:</b> new pain, swelling, NV change</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Wrap with ace after bivalving; elevate</span></div>
+</div>`
+]},
+
+aspiration:{title:"Joint Aspiration",tabs:["Supplies","Approaches","Labs"],html:[
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt">Sterile gloves, mask, chlorhexidine, sterile drape</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Lido 1%: 3–5 mL, 25–27g skin wheal needle</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Aspiration needle:</b> 18g (knee), 20g (smaller) × 1.5"</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Syringe:</b> 20–60 mL (knee), 10–20 mL (others)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Hemostat to swap syringes without moving needle</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Tubes:</b> purple (cell count), red/sterile (G/S+Cx), green (crystals)</span></div>
+</div>`,
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Knee:</b> superolateral — 1 cm sup + 1 cm lat to superior patella; aim under patella; knee extended</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Ankle:</b> anteromedial — just lat to tib ant tendon; between TA and medial mall</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Elbow:</b> lateral soft spot — triangle of olecranon, lat epi, radial head; elbow 90°</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Wrist:</b> dorsal — distal to Lister's tubercle; between EPL and EDC; wrist slightly flexed</span></div>
+</div>`,
+`<div class="sub"><div class="sub-title">Always Send</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Cell count + diff</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Gram stain + culture</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Crystals</span></div>
+</div>
+<div class="box-warn">Septic threshold (native): <b>&gt;50k WBC + &gt;75% PMN</b></div>`
+]},
+
+csi:{title:"CSI + Injections",tabs:["Knee","Shoulder","Hip","Hand"],html:[
+`<div class="sub"><div class="sub-title">Technique — Superolateral</div>
+<div class="row"><span class="dot">▸</span><span class="txt">1 cm sup + 1 cm lat to superior patella</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Pt supine, knee extended (relaxed quad)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Aspirate first if effusion present</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Hemostat on hub → swap to injection syringe</span></div>
+</div>
+<div class="sub"><div class="sub-title">Injectate</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Triamcinolone 40 mg + 5–9 mL 1% lido</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Total volume 6–10 mL; should flow easily</span></div>
+</div>
+<div class="sub"><div class="sub-title">Counseling</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Steroid flare 24–48h; ice + NSAIDs</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Effect onset 3–5 days; lasts 6–12 wks</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Limit to 3–4×/year per joint</span></div>
+</div>
+<div class="box-warn"><b>DO NOT inject</b> if concern for septic joint — aspirate first, hold steroid.</div>`,
+
+`<div class="sub"><div class="sub-title">Subacromial (Posterior Approach)</div>
+<div class="row"><span class="dot">▸</span><span class="txt">2 cm inf + 1 cm med to posterolateral acromion</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Aim toward coracoid; advance under acromion</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Triamcinolone 40 mg + 4–8 mL 1% lido (5–9 mL total)</span></div>
+</div>
+<div class="sub"><div class="sub-title">GH Posterior</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Same starting point as subacromial</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Advance 4–5 cm toward coracoid into joint</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Triamcinolone 40 mg + 3–5 mL lido (4–6 mL total)</span></div>
+</div>
+<div class="sub"><div class="sub-title">GH Anterior</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Just lateral to coracoid; aim posteriorly</span></div>
+</div>
+<div class="box-info">GH injection: confirm with US if available — blind has lower accuracy.</div>`,
+
+`<div class="sub"><div class="sub-title">Setup (Fluoro/US Required)</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Anterolateral approach; pt supine, leg slight IR</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Target: lateral femoral head-neck junction</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">22g × 3.5" spinal needle</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Confirm placement: iohexol 1–2 mL contrast on fluoro</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Lead apron + thyroid shield for everyone in room</span></div>
+</div>
+<div class="sub"><div class="sub-title">Injectate</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Triamcinolone 40 mg + 5–7 mL bupivacaine 0.25–0.5%</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Total ~6–8 mL; bupivacaine = longer-acting, helps dx</span></div>
+</div>
+<div class="sub"><div class="sub-title">Counseling</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Pain relief from anesthetic = intra-articular source</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Avoid weight-bearing 2–4h post (numb)</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">CTS</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Ulnar to palmaris longus, 1 cm prox to wrist crease</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">30° angle, 1.5 cm depth; triamcinolone 10–20 mg + 1 mL lido</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><span class="r">Stop if paresthesia</span> — withdraw 2–3 mm before injecting</span></div>
+</div>
+<div class="divider"></div>
+<div class="sub"><div class="sub-title">Trigger Finger</div>
+<div class="row"><span class="dot">▸</span><span class="txt">A1 pulley at MCP head (distal palmar crease)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Inject into sheath, not tendon — should flow freely</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Triamcinolone 10 mg + 0.5–1 mL lido</span></div>
+</div>
+<div class="divider"></div>
+<div class="sub"><div class="sub-title">De Quervain</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Just proximal to radial styloid into 1st dorsal compartment (APL/EPB)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Watch for septation — may need 2 injections</span></div>
+</div>
+<div class="divider"></div>
+<div class="sub"><div class="sub-title">1st CMC (Basal Joint OA)</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Dorsal approach; distract thumb to open joint</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Insert just distal to anatomic snuffbox base</span></div>
+</div>`
+]},
+
+hematoma:{title:"Hematoma Block + Reduction",tabs:null,html:`
+<div class="sub"><div class="sub-title">Supplies</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Lido 1% <b>PLAIN (no epi)</b>: ~10 mL, 22g × 1.5"</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Finger traps + IV pole/hook + 5–10 lb weights</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Sugar tong splint setup ready before starting</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Order post-reduction XR (3 views) upfront</span></div>
+</div>
+<div class="sub"><div class="sub-title">Block Technique</div>
+<div class="row"><span class="n-dot">1</span><span class="txt">Sterile prep over fracture site</span></div>
+<div class="row"><span class="n-dot">2</span><span class="txt">Insert 22g needle into fx site — aspirate hematoma to confirm placement</span></div>
+<div class="row"><span class="n-dot">3</span><span class="txt">Inject 5–10 mL 1% lido into fracture hematoma</span></div>
+<div class="row"><span class="n-dot">4</span><span class="txt">Wait <b>10 min</b> for adequate analgesia</span></div>
+</div>
+<div class="sub"><div class="sub-title">Reduction (Colles — Dorsally Angulated)</div>
+<div class="row"><span class="n-dot">1</span><span class="txt">Suspend in finger traps (index + middle), elbow 90°, 5–10 lb counterweight at wrist</span></div>
+<div class="row"><span class="n-dot">2</span><span class="txt">Wait 5–10 min for ligamentotaxis</span></div>
+<div class="row"><span class="n-dot">3</span><span class="txt">Recreate deformity → axial traction → reverse deformity</span></div>
+<div class="row"><span class="n-dot">4</span><span class="txt">Hyperextend wrist → push distal fragment volar → flex wrist</span></div>
+<div class="row"><span class="n-dot">5</span><span class="txt">Apply sugar tong while still in traps; 3-point mold</span></div>
+</div>
+<div class="sub"><div class="sub-title">After Reduction</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Re-document NV exam immediately</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Post-reduction XR before patient leaves</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Sling, ice, elevate; follow-up 5–7 days</span></div>
+</div>
+<div class="box-warn">Lido max: <b>4.5 mg/kg plain</b> (~30 mL in 70 kg). <b>Epi contraindicated</b> at fx site.</div>`
+},
+
+fluid:{title:"Synovial Fluid Analysis",tabs:null,html:`
+<div class="sub"><div class="sub-title">WBC Categories</div>
+<tbl>
+<div class="trow"><div class="tc"><span class="pill pn">Normal</span></div><div class="tc">&lt;200 WBC, &lt;25% PMN</div></div>
+<div class="trow"><div class="tc"><span class="pill pb">Non-inflam</span> OA, trauma</div><div class="tc">200–2k, &lt;25% PMN</div></div>
+<div class="trow"><div class="tc"><span class="pill py">Inflammatory</span> gout, RA</div><div class="tc">2k–50k, &gt;50% PMN</div></div>
+<div class="trow"><div class="tc"><span class="pill pr">SEPTIC native</span></div><div class="tc">&gt;50k, &gt;75% PMN</div></div>
+</tbl>
+</div>
+<div class="sub"><div class="sub-title">Lower Threshold Cases</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Prosthetic joint (acute):</b> &gt;3,000 WBC + &gt;80% PMN</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Immunocompromised:</b> any high suspicion → treat as septic</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Disseminated GC:</b> often only 10–30k WBC</span></div>
+</div>
+<div class="sub"><div class="sub-title">Crystals</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Gout (urate):</b> needle-shaped, <span class="y">negatively birefringent</span> — yellow when parallel to compensator</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>CPPD / pseudogout:</b> rhomboid, <span class="bl">positively birefringent</span> — blue when parallel</span></div>
+</div>
+<div class="sub"><div class="sub-title">Other Findings</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Fat globules / lipohemarthrosis → intra-articular fracture</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Cloudy/turbid → infection or crystals</span></div>
+</div>
+<div class="box-warn"><b>Gout + septic can coexist</b> — don't stop at crystals if WBC is very high.</div>`
+},
+
+emergencies:{title:"Ortho Emergencies",tabs:["CS","Open Fx","Septic Jt","Cauda","Other"],html:[
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Earliest signs:</b> pain out of proportion + pain with passive stretch</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><span class="r">Don't wait for 6 P's — that's late</span></span></div>
+</div>
+<div class="sub"><div class="sub-title">Action</div>
+<div class="row"><span class="n-dot">1</span><span class="txt">Remove all circumferential dressings</span></div>
+<div class="row"><span class="n-dot">2</span><span class="txt">Elevate to heart level (not above)</span></div>
+<div class="row"><span class="n-dot">3</span><span class="txt">Measure compartment pressure</span></div>
+<div class="row"><span class="n-dot">4</span><span class="txt">Call attending NOW</span></div>
+</div>
+<div class="box-warn"><b>ΔP (DBP – compartment pressure) &lt;30 mmHg → fasciotomy</b></div>`,
+
+`<div class="sub"><div class="sub-title">Antibiotics (Within 1 Hour)</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>All types:</b> cefazolin 2g IV (3g if &gt;120 kg)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Gustilo III:</b> add gentamicin 5 mg/kg</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Soil / farm contamination:</b> add PCN</span></div>
+</div>
+<div class="sub"><div class="sub-title">Immediate Actions</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Tetanus update</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Photo wound before any manipulation</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Saline-moistened gauze over wound</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Splint; NPO</span></div>
+</div>
+<div class="sub"><div class="sub-title">Gustilo Classification</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>I:</b> &lt;1 cm | <b>II:</b> 1–10 cm | <b>IIIA:</b> cover OK | <b>IIIB:</b> flap | <b>IIIC:</b> vascular</span></div>
+</div>`,
+
+`<div class="sub">
+<div class="row"><span class="n-dot">1</span><span class="txt">Aspirate first → cell count, gram stain, culture, crystals</span></div>
+<div class="row"><span class="n-dot">2</span><span class="txt">&gt;50k WBC + &gt;75% PMN = septic until proven otherwise</span></div>
+<div class="row"><span class="n-dot">3</span><span class="txt">Empiric: vancomycin + ceftriaxone</span></div>
+<div class="row"><span class="n-dot">4</span><span class="txt">Emergent OR I&amp;D</span></div>
+</div>
+<div class="box-warn"><b>DO NOT inject steroid</b> without ruling out septic joint first.</div>`,
+
+`<div class="sub"><div class="sub-title">Classic Presentation</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Saddle anesthesia</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Urinary retention — PVR <b>&gt;100 mL</b></span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Bilateral lower extremity deficits</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Decreased rectal tone</span></div>
+</div>
+<div class="sub"><div class="sub-title">Action</div>
+<div class="row"><span class="dot">▸</span><span class="txt">STAT MRI lumbar spine</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Emergent surgical decompression</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">Native Hip Dislocation</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Reduce within <b>6 hours</b> — AVN risk climbs</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Posterior most common (90%) — adducted, IR, flexed</span></div>
+</div>
+<div class="divider"></div>
+<div class="sub"><div class="sub-title">Necrotizing Fasciitis</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Pain out of proportion, crepitus, bullae, rapid spread</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Vanc + pip-tazo + clinda</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><span class="r">EMERGENT surgical debridement</span></span></div>
+</div>`
+]},
+
+wound:{title:"Wound Care / Digit I&D",tabs:["Dressings","I&D Digit","Digital Block"],html:[
+`<div class="sub"><div class="sub-title">Universal Supplies</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Saline flush (60 mL syringe ± splash guard)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">4×4 gauze (10+ pieces), ABD pads</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Kerlix roll (2–4"), tape or Coban</span></div>
+</div>
+<div class="sub"><div class="sub-title">Post-op Incision (Clean, Closed)</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Day 0–2:</b> keep original dressing on; soak-through OK to reinforce</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Day 2–3:</b> remove, gentle saline rinse, dry sterile dressing</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Sutures/staples out:</b> 10–14 days (varies by surgeon)</span></div>
+</div>
+<div class="sub"><div class="sub-title">Open Wound / Wet-to-Dry</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Saline-moistened gauze packed loosely into wound</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Cover with dry 4×4 + ABD; change BID–TID</span></div>
+</div>
+<div class="sub"><div class="sub-title">VAC Dressing</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Black foam (granulation) or white foam (over tendons/nerves)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Seal with drape; confirm foam compresses; 75–125 mmHg continuous</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Change every 48–72h</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">Paronychia</div>
+<div class="row"><span class="n-dot">1</span><span class="txt">Digital block (see tab)</span></div>
+<div class="row"><span class="n-dot">2</span><span class="txt">#11 blade between nail fold and nail — parallel to nail edge</span></div>
+<div class="row"><span class="n-dot">3</span><span class="txt">Express pus, irrigate; usually no packing</span></div>
+<div class="row"><span class="n-dot">4</span><span class="txt">Soak BID warm water; oral abx if cellulitis (cephalexin)</span></div>
+</div>
+<div class="sub"><div class="sub-title">Felon (Volar Pulp Abscess)</div>
+<div class="row"><span class="n-dot">1</span><span class="txt">Digital block</span></div>
+<div class="row"><span class="n-dot">2</span><span class="txt">Midline volar incision — <span class="r">avoid lateral (NV bundles)</span></span></div>
+<div class="row"><span class="n-dot">3</span><span class="txt">Blunt dissection through fibrous septae with hemostat</span></div>
+<div class="row"><span class="n-dot">4</span><span class="txt">Irrigate, pack loosely; abx (cover Staph aureus)</span></div>
+<div class="row"><span class="n-dot">5</span><span class="txt">Elevate; recheck 24–48h</span></div>
+</div>
+<div class="box-warn"><b>Fight bite over MCP:</b> NEVER close primarily. XR, IV amp-sulbactam, OR for formal washout.</div>`,
+
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt">Lido 1% <b>PLAIN (no epi for digits)</b></span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">1–2 mL each side at base of finger</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Insert at dorsolateral aspect of base; advance volarly to numb both digital nerves</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Wait <b>5–10 min</b> — test pinprick before incising</span></div>
+</div>
+<div class="box-warn"><b>NO epinephrine in digits</b> — ischemia risk.</div>`
+]},
+
+peds:{title:"Pediatric Ortho",tabs:["Salter-Harris","NAT","Emergencies","Tips"],html:[
+`<div class="sub">
+<div class="row"><span class="n-dot">I</span><span class="txt"><b>Slip</b> — through physis only; often missed on XR</span></div>
+<div class="row"><span class="n-dot">II</span><span class="txt"><b>Above</b> — physis + metaphysis (Thurston-Holland fragment); <span class="g">MOST COMMON</span></span></div>
+<div class="row"><span class="n-dot">III</span><span class="txt"><b>Lower</b> — physis + epiphysis; intra-articular; ORIF if displaced</span></div>
+<div class="row"><span class="n-dot">IV</span><span class="txt"><b>Through everything</b> — ORIF, high growth arrest risk</span></div>
+<div class="row"><span class="n-dot">V</span><span class="txt"><b>Rammed (crush)</b> — physeal crush; worst prognosis</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">Red Flags → Get Skeletal Survey</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Posterior rib fractures</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Classic metaphyseal corner / bucket-handle lesions</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Fractures of varying ages on same film</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Femur fx in non-ambulatory child</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Spiral fx in young child without clear mechanism</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Story changes; delay to presentation</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">Septic Hip (Kocher Criteria)</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Non-weight-bearing + fever &gt;38.5 + ESR &gt;40 + WBC &gt;12k</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">4/4 criteria ≈ 99% septic → emergent OR</span></div>
+</div>
+<div class="sub"><div class="sub-title">Supracondylar + Pulseless</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Pink, pulseless:</b> urgent OR reduction</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>White, pulseless:</b> emergent OR + vascular surgery</span></div>
+</div>
+<div class="sub"><div class="sub-title">SCFE</div>
+<div class="row"><span class="dot">▸</span><span class="txt">NWB immediately + urgent in situ pinning</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Bilateral in 25% — always get bilateral XR</span></div>
+</div>
+<div class="sub"><div class="sub-title">CS in Peds — 3 A's Instead of Pain</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Anxiety · Agitation · Analgesic requirement increasing</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">CRITOE (Ossification Centers)</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>C</b>apitellum 1 · <b>R</b>adial head 3 · <b>I</b>nternal epicondyle 5 · <b>T</b>rochlea 7 · <b>O</b>lecranon 9 · <b>E</b>xternal epicondyle 11</span></div>
+</div>
+<div class="sub"><div class="sub-title">General Principles</div>
+<div class="row"><span class="dot">▸</span><span class="txt">More remodeling potential — can accept more angulation</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><span class="r">NEVER accept rotational deformity</span></span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Fracture + tender + swollen = treat as fracture (high miss rate)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Anterior humeral line should bisect mid 1/3 capitellum on lateral XR</span></div>
+</div>`
+]},
+
+compartments:{title:"Compartments + Fasciotomy",tabs:["Leg","Forearm","Foot","Principles"],html:[
+`<div class="sub"><div class="sub-title">4 Compartments of the Leg</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Anterior:</b> TA, EHL, EDL, peroneus tertius — deep peroneal n, ant tib a → <span class="r">foot drop if missed</span></span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Lateral:</b> peroneus longus + brevis — superficial peroneal n</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Superficial posterior:</b> gastroc, soleus, plantaris — sural n</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Deep posterior:</b> tib post, FDL, FHL — tibial n, post tib a</span></div>
+</div>
+<div class="sub"><div class="sub-title">2-Incision Fasciotomy</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Lateral incision:</b> 2 cm anterior to fibula → releases anterior + lateral</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Medial incision:</b> 2 cm posterior to medial tibia → releases superficial + deep posterior</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Full-length of compartment; do not undermine skin</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">3 Compartments</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Volar (most common):</b> finger flexors, FCR, FCU, PT, PL — median n</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Dorsal:</b> finger extensors — posterior interosseous n (PIN)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Mobile wad:</b> brachioradialis, ECRL, ECRB</span></div>
+</div>
+<div class="sub"><div class="sub-title">Release</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Volar: Henry approach + carpal tunnel release in same incision</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">9 Compartments</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Medial, lateral, superficial central, deep (calcaneal), 4 interosseous, adductor</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><span class="r">Calcaneal compartment often missed</span></span></div>
+</div>
+<div class="sub"><div class="sub-title">Release</div>
+<div class="row"><span class="dot">▸</span><span class="txt">2–3 dorsal incisions over 2nd + 4th metatarsals + medial incision</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Indications more controversial than leg/forearm</span></div>
+</div>`,
+
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt">Skin incisions stay <b>open</b> — VAC or wet-to-dry</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Return to OR 48–72h for closure or split-thickness grafting</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Document NV exam <b>before and after</b> fasciotomy</span></div>
+</div>
+<div class="box-warn"><b>ΔP = DBP – compartment pressure.</b> &lt;30 mmHg = fasciotomy threshold.</div>`
+]},
+
+periop:{title:"Peri-op",tabs:["Pre-op","Post-op Orders","Anticoag","Positioning"],html:[
+`<div class="sub"><div class="sub-title">Patient Safety</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Name + DOB + MRN match consent + chart</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Site marked with attending's initials — by attending</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">H&amp;P within 30 days (24h if changes noted)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Imaging visible in OR; implants confirmed + ordered (size, side, type)</span></div>
+</div>
+<div class="sub"><div class="sub-title">Medications</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Abx:</b> cefazolin within 60 min of incision (120 min if vanc)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>TXA:</b> 1g IV pre-incision for TKA/THA</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Hold:</b> anticoagulants, certain DMARDs</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Continue:</b> most BP meds; hold ACE-I/ARB AM of surgery; keep beta-blockers</span></div>
+</div>
+<div class="sub"><div class="sub-title">Time-Out — Your Role</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Patient name, DOB, procedure, side</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Allergies, abx given + time, blood available</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><span class="r">Speak up if anything wrong</span> — sub-I's catch wrong-side errors</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">Monitoring</div>
+<div class="row"><span class="dot">▸</span><span class="txt">NV checks q2–4h × 24h on operative limb</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Drain out when &lt;30 mL/8h; foley out POD 1 if able</span></div>
+</div>
+<div class="sub"><div class="sub-title">Pain (Multimodal)</div>
+<div class="row"><span class="dot">▸</span><span class="txt">APAP 1g q6h + gabapentin 300 mg TID + NSAID if no CI</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Oxycodone 5–10 mg q4h PRN; ice + elevation</span></div>
+</div>
+<div class="sub"><div class="sub-title">GI / Nausea</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Senna + docusate; MiraLAX PRN with opioids</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Ondansetron 4 mg IV q6h PRN</span></div>
+</div>
+<div class="sub"><div class="sub-title">VTE Prophylaxis Duration</div>
+<tbl>
+<div class="trow"><div class="tc">TKA</div><div class="tc">14 days</div></div>
+<div class="trow"><div class="tc">THA</div><div class="tc">35 days</div></div>
+<div class="trow"><div class="tc">Hip fx</div><div class="tc">28–35 days</div></div>
+</tbl>
+</div>`,
+
+`<div class="sub"><div class="sub-title">Hold Before Elective Surgery</div>
+<tbl>
+<div class="trow"><div class="tc">Clopidogrel</div><div class="tc">5–7 days</div></div>
+<div class="trow"><div class="tc">Ticagrelor</div><div class="tc">3–5 days</div></div>
+<div class="trow"><div class="tc">Warfarin</div><div class="tc">5 days; check INR day before (&lt;1.5)</div></div>
+<div class="trow"><div class="tc">Apixaban / rivaroxaban</div><div class="tc">24–48h (longer if CrCl low)</div></div>
+<div class="trow"><div class="tc">Dabigatran</div><div class="tc">24–48h (longer if CrCl low)</div></div>
+<div class="trow"><div class="tc">Enoxaparin</div><div class="tc">24h (12h if prophylactic)</div></div>
+</tbl>
+</div>
+<div class="sub"><div class="sub-title">Reversal Cheat Sheet</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Warfarin:</b> 4F-PCC (25–50 u/kg) + vitamin K 10 mg IV</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Dabigatran:</b> idarucizumab 5g IV</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Xa inhibitors:</b> andexanet alfa OR 4F-PCC</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>UFH:</b> protamine 1 mg per 100 units (max 50 mg)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>LMWH:</b> protamine (~60% reversal)</span></div>
+</div>
+<div class="sub"><div class="sub-title">Restart</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Prophylactic: 12–24h post-op</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Therapeutic: 24–48h or per surgeon</span></div>
+</div>`,
+
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Supine:</b> foam heel pads, arms &lt;90° abduction; most distal fx, knee/ankle scopes</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Lateral:</b> axillary roll 2 FB below axilla; beanbag; hip arthro, posterior hip, shoulder, humerus</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Beach chair:</b> trunk 60–80°; MAP &gt;65–70 (cerebral perfusion); shoulder arthro, RTSA, prox humerus</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Prone:</b> chest rolls, abdomen free; spine, posterior elbow, Achilles</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Fracture table:</b> well-padded perineal post (pudendal n at risk); hip fx CMN/SHS, antegrade femoral nailing</span></div>
+</div>`
+]},
+
+trauma:{title:"Trauma Bay Ortho",tabs:["Primary Survey","Secondary Survey","Time-Critical","Damage Control"],html:[
+`<div class="sub"><div class="sub-title">Your Role During Primary Survey</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Stay clear during ABCs — don't interfere with airway/breathing</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Assist logroll: spine precautions, palpate every vertebra, check rectal tone</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Note obvious deformities + open fractures</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Apply pelvic binder if pelvic instability suspected</span></div>
+</div>
+<div class="sub"><div class="sub-title">Pelvic Binder</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Apply at level of <b>greater trochanters</b> — NOT iliac crests</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Closes open book; reduces pelvic volume</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Remove only when stable + after CT</span></div>
+</div>`,
+
+`<div class="sub"><div class="sub-title">Head-to-Toe Ortho Exam</div>
+<div class="row"><span class="dot">▸</span><span class="txt">Inspect every limb — deformity, open wound, asymmetry</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Palpate every long bone + joint</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">ROM all joints if patient awake and able</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>NV exam on every limb:</b> 4 limbs × pulse + motor + sensation</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Check the BACK (palpate spine during logroll)</span></div>
+</div>`,
+
+`<div class="sub">
+<tbl>
+<div class="trow"><div class="tc">Open fracture</div><div class="tc">Abx &lt;1h</div></div>
+<div class="trow"><div class="tc">Dislocation</div><div class="tc">Reduce ASAP (hip &lt;6h)</div></div>
+<div class="trow"><div class="tc">ABI &lt;0.9</div><div class="tc">CTA → vascular surgery</div></div>
+<div class="trow"><div class="tc">Compartment syndrome</div><div class="tc">Fasciotomy</div></div>
+<div class="trow"><div class="tc">Pelvic ring unstable</div><div class="tc">Binder → IR/preperitoneal packing/ex-fix</div></div>
+</tbl>
+</div>`,
+
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt">Polytrauma + unstable → ex-fix only (damage control)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt">Definitive fixation when stable (lactate &lt;2.5, normothermic)</span></div>
+</div>
+<div class="sub"><div class="sub-title">Classic Associations</div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Calcaneus fx:</b> look for L-spine compression (10%)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Femoral shaft fx:</b> look for ipsilateral femoral neck fx (10%)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Knee dislocation:</b> ABI + CTA; vascular injury risk high</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Posterior hip dislocation:</b> check sciatic nerve</span></div>
+</div>`
+]},
+
+pearls:{title:"Pimp Pearls",tabs:["UE Eponyms","LE Eponyms","Spine/Pelvis","Magic Numbers","XR Lines","Classifications"],html:[
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Holstein-Lewis:</b> distal 1/3 spiral humerus + radial n palsy</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Galeazzi:</b> distal radius fx + DRUJ disruption (R fx, U dislocates)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Monteggia:</b> proximal ulna fx + radial head dislocation — <b>MUGR</b></span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Bennett:</b> 2-part 1st MC base intra-articular</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Rolando:</b> 3-part/comminuted 1st MC base</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Colles:</b> dorsally angulated distal radius</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Smith:</b> volarly angulated distal radius (reverse Colles)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Barton:</b> intra-articular distal radius with dislocation</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Chauffeur:</b> radial styloid fracture</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Essex-Lopresti:</b> radial head fx + IO membrane + DRUJ</span></div>
+</div>`,
+
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Maisonneuve:</b> proximal fibula fx + syndesmosis disruption + medial-side injury</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Jones:</b> 5th metatarsal zone 2 — high nonunion risk</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Lisfranc:</b> tarsometatarsal disruption</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Pilon:</b> distal tibia plafond fracture</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Hawkins:</b> talar neck classification (Hawkins I–III)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Schatzker:</b> tibial plateau classification (I–VI)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Pipkin:</b> femoral head fx associated with hip dislocation</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Garden:</b> femoral neck fracture classification (I–IV)</span></div>
+</div>`,
+
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Chance:</b> flexion-distraction T/L fracture — seatbelt injury</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Hangman's:</b> bilateral C2 pars fracture</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Jefferson:</b> C1 burst fracture</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Odontoid (Anderson-D'Alonzo):</b> Type I (tip), II (base — high nonunion), III (body)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Young-Burgess:</b> pelvic ring — LC, APC, VS, CM</span></div>
+</div>`,
+
+`<tbl>
+<div class="trow"><div class="tc">Septic joint (native)</div><div class="tc">&gt;50k WBC, &gt;75% PMN</div></div>
+<div class="trow"><div class="tc">Septic joint (prosthetic)</div><div class="tc">&gt;3,000 WBC, &gt;80% PMN</div></div>
+<div class="trow"><div class="tc">Compartment ΔP</div><div class="tc">&lt;30 mmHg</div></div>
+<div class="trow"><div class="tc">ABI — vascular workup</div><div class="tc">&lt;0.9</div></div>
+<div class="trow"><div class="tc">Lido max (plain)</div><div class="tc">4.5 mg/kg</div></div>
+<div class="trow"><div class="tc">Lido max (with epi)</div><div class="tc">7 mg/kg</div></div>
+<div class="trow"><div class="tc">Cefazolin open fx</div><div class="tc">2g (&gt;120 kg: 3g)</div></div>
+<div class="trow"><div class="tc">Hip dislocation window</div><div class="tc">&lt;6 hours (AVN risk)</div></div>
+<div class="trow"><div class="tc">Cauda equina PVR</div><div class="tc">&gt;100–200 mL</div></div>
+<div class="trow"><div class="tc">Medial clear space</div><div class="tc">≤4 mm</div></div>
+<div class="trow"><div class="tc">Boehler's angle</div><div class="tc">20–40° (calcaneus)</div></div>
+<div class="trow"><div class="tc">Talocrural angle</div><div class="tc">8–15°</div></div>
+<div class="trow"><div class="tc">Terry Thomas sign</div><div class="tc">SL gap &gt;3 mm</div></div>
+<div class="trow"><div class="tc">Distal radius RI</div><div class="tc">&gt;15°</div></div>
+<div class="trow"><div class="tc">Distal radius VT</div><div class="tc">No worse than 5° dorsal</div></div>
+<div class="trow"><div class="tc">Boxer's (5th MC)</div><div class="tc">Up to 40° angulation</div></div>
+<div class="trow"><div class="tc">Mirels score → prophylactic fixation</div><div class="tc">≥9</div></div>
+</tbl>`,
+
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Shenton's line:</b> hip fx / dislocation if disrupted</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Klein's line:</b> SCFE if doesn't intersect lateral epiphysis</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Anterior humeral line:</b> bisects mid 1/3 capitellum on lateral (peds elbow)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Radiocapitellar line:</b> should pass through capitellum on all views</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Spinolaminar line:</b> C-spine alignment</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Fat pad / sail sign:</b> elbow effusion = occult fracture</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Fleck sign:</b> Lisfranc injury</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Terry Thomas sign:</b> SL dissociation, gap &gt;3 mm</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Segond fracture:</b> lateral tibial plateau avulsion = ACL tear</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Lipohemarthrosis:</b> intra-articular fracture (often plateau)</span></div>
+</div>`,
+
+`<div class="sub">
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Gustilo:</b> I (&lt;1 cm) · II (1–10 cm) · IIIA (cover OK) · IIIB (flap) · IIIC (vascular)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Salter-Harris:</b> I–V (SALTER mnemonic)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Mirels:</b> ≥9 points → prophylactic fixation of pathologic fx</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Mason:</b> radial head fracture classification</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Neer:</b> proximal humerus 4-part classification</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Schatzker:</b> tibial plateau (I–VI)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Garden:</b> femoral neck (I–IV)</span></div>
+<div class="row"><span class="dot">▸</span><span class="txt"><b>Young-Burgess:</b> pelvic ring injuries</span></div>
+</div>`
+]}
+};
+
+function showMenu(){
+  document.getElementById('menu').style.display='grid';
+  const cv=document.getElementById('cv');
+  cv.style.display='none';
+  cv.innerHTML='';
+  const bc=document.getElementById('bc');
+  bc.classList.remove('show');
+}
+
+function show(key){
+  const s=S[key];
+  const cv=document.getElementById('cv');
+  let inner='<div id="ci"><div class="stitle">'+s.title+'</div>';
+  if(s.tabs){
+    inner+='<div class="tabs">';
+    s.tabs.forEach((t,i)=>{inner+='<div class="tab'+(i===0?' active':'')+'" onclick="switchTab(this,'+i+',\''+key+'\')">'+t+'</div>';});
+    inner+='</div>';
+    s.html.forEach((h,i)=>{inner+='<div class="tab-panel'+(i===0?' active':'')+'" data-tab="'+i+'">'+h+'</div>';});
+  } else {
+    inner+=s.html;
+  }
+  inner+='</div>';
+  cv.innerHTML=inner;
+  cv.style.display='block';
+  document.getElementById('menu').style.display='none';
+  const bc=document.getElementById('bc');
+  bc.classList.add('show');
+  document.getElementById('bc-txt').textContent=s.title;
+  window.scrollTo(0,0);
+}
+
+function switchTab(el,idx,key){
+  const panels=document.querySelectorAll('.tab-panel');
+  const tabs=document.querySelectorAll('.tab');
+  tabs.forEach(t=>t.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  panels[idx].classList.add('active');
+}
+</script>
+</body>
+</html>
